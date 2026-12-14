@@ -4,13 +4,7 @@ type BadgeProp = HTMLAttributes<HTMLSpanElement> & {
   size?: "sm" | "md" | "lg";
 };
 
-const Badge = ({
-  children,
-  variant = "primary",
-  size = "sm",
-  className = "",
-  ...prop
-}: BadgeProp) => {
+const Badge = ({ children, variant = "primary", size = "sm" }: BadgeProp) => {
   const sizes = {
     sm: "text-sm px-2 py-1",
     md: "text-md px-4 py-2",

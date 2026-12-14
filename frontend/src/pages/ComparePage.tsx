@@ -7,7 +7,7 @@ import type { ModelCompareResult } from "../types/comparison";
 import AnswerCard from "../components/compare/AnswerCard";
 import AnswerCardSkeleton from "../components/compare/AnswerCardSkeleton";
 import ScoreCard from "../components/compare/ScoreCard";
-import type { scoreSummary, scoreModel } from "../types/scoreAnswer";
+import type { scoreSummary } from "../types/scoreAnswer";
 
 const ComparePage = () => {
   const [models, setModels] = useState<modelAI[]>([]);
@@ -127,6 +127,7 @@ const ComparePage = () => {
               ))}
           </div>
         </div>
+        {error ?? <p>{error}</p>}
       </div>
     </>
   );
