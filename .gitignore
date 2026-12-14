@@ -1,6 +1,5 @@
 #secret
 .env
-
 dist/
 node_modules/
 build/

@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:4000/v1/api/";
+const BASE_URL = "http://localhost:5000/v1/api/";
 import type { getModels } from "../types/model";
 
 async function fetchData<T>(

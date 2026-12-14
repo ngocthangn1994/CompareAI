@@ -63,13 +63,20 @@ const ComparePage = () => {
   };
   useEffect(() => {
     async function getModels() {
-      let response = await api.getModels("models", "GET");
-      if (!response) {
-        throw new Error("Invalid response. Failed to fetch");
+      try {
+        let response = await api.getModels("models", "GET");
+        if (!response) {
+          throw new Error("Invalid response. Failed to fetch");
+        }
+        let result = response.data.slice(0, 12);
+        setModels(result);
+        return result;
+      } catch (error) {
+        console.error(error);
+        setError(
+          error instanceof Error ? error.message : "Failed to load model",
+        );
       }
-      let result = response.data.slice(0, 12);
-      setModels(result);
-      return result;
     }
     getModels();
   }, []);
@@ -109,6 +116,7 @@ const ComparePage = () => {
             {scores &&
               scores.data.scores.map((score) => (
                 <ScoreCard
+                  key={score.model}
                   model={score.model}
                   accuracy={score.accuracy}
                   completeness={score.completeness}

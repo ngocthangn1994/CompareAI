@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+import { motion } from "motion/react";
 
 type ButtonProp = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary";
@@ -27,12 +28,14 @@ const Button = ({
 
   return (
     <>
-      <button
+      <motion.button
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.8 }}
         type={type}
         className={`rounded-xl font-medium transition-colors disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
       >
         {children}
-      </button>
+      </motion.button>
     </>
   );
 };

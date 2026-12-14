@@ -20,7 +20,7 @@ const HowItWorksSection = () => {
     <>
       <div className="grid md:grid-cols-3 gap-3 text-center">
         {steps.map((step) => (
-          <div className="flex items-center gap-3 justify-center space-y-3">
+          <div className="flex items-center gap-3 justify-center space-y-3 border-r-3 border-violet-300 hover:border-violet-600">
             <p className="px-5 py-2 bg-violet-100 rounded-xl text-2xl md:text-6xl font-bold text-violet-700">
               {step.id}
             </p>

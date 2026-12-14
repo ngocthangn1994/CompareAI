@@ -5,7 +5,7 @@ import type { modelAI } from "../../types/model";
 import { useState } from "react";
 import modelIcon from "../../data/modelIcon";
 import { IoMdCloseCircle } from "react-icons/io";
-
+import { motion } from "motion/react";
 type ModelPickerProp = {
   models: modelAI[];
   isCompare: () => void;
@@ -21,6 +21,7 @@ const ModelPicker = ({
 }: ModelPickerProp) => {
   const [open, setOpen] = useState<Boolean>(false);
   const selectedModels = models.filter((m) => selectedIds.includes(m.id));
+
   return (
     <>
       <div>
@@ -32,9 +33,10 @@ const ModelPicker = ({
           <div className="grid md:grid-cols-[0.6fr_0.4fr] items-center gap-5">
             <div className="grid grid-cols-3 gap-3">
               {selectedModels.map((item) => (
-                <div
+                <motion.div
+                  whileTap={{ scale: 0.9 }}
                   key={item.name}
-                  className="flex items-center gap-3 text-sm border border-slate-200 rounded-2xl px-2 py-1 justify-center hover:bg-violet-100 hover:text-violet-600"
+                  className="flex items-center gap-3 text-sm border border-slate-200 rounded-2xl px-2 py-1 justify-center hover:bg-violet-50 hover:text-violet-600"
                 >
                   <div className="flex items-center gap-2">
                     <p>{modelIcon[item.provider as keyof typeof modelIcon]}</p>
@@ -43,22 +45,26 @@ const ModelPicker = ({
                     </p>
                   </div>
                   <button onClick={() => toggleModel(item.id)}>
-                    <IoMdCloseCircle />
+                    <IoMdCloseCircle className="text-xl" />
                   </button>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             <div className="grid md:grid-cols-2 gap-3">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.9 }}
                 type="button"
                 onClick={() => setOpen(!open)}
                 className="flex items-center gap-1 border border-slate-200 rounded-xl p-2 justify-center bg-slate-100 hover:bg-violet-100 hover:text-violet-600"
               >
                 <GiRegeneration className="text-xl" />
                 Change models
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.9 }}
                 onClick={isCompare}
                 className="flex items-center justify-center gap-1 p-2 bg-violet-600 text-white rounded-xl hover:bg-violet-700"
               >
@@ -66,7 +72,7 @@ const ModelPicker = ({
                   <CiPlay1 />
                 </span>
                 <p>Compare models</p>
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
@@ -74,9 +80,10 @@ const ModelPicker = ({
           {open && (
             <div className="grid md:grid-cols-4 gap-3 text-slate-900">
               {models.map((model) => (
-                <div
+                <motion.div
+                  whileHover={{ scale: 1.01 }}
                   key={model.id}
-                  className="flex items-center gap-5 ring-1 ring-violet-300 shadow-lg px-5 py-2 rounded-xl"
+                  className={`flex items-center gap-5 ring-1 ring-violet-300 px-5 py-2 rounded-xl ${selectedIds.includes(model.id) ? "bg-violet-50 ring-violet-400" : "shadow-lg"}`}
                 >
                   <label key={model.id}>
                     <input
@@ -99,7 +106,7 @@ const ModelPicker = ({
                       </p>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           )}

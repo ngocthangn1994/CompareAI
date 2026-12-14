@@ -5,8 +5,8 @@ import scoreRoute from "./routes/scoreRoute";
 import cors from "cors";
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" }));
-app.use(express.json());
+app.use(cors({ origin: ["http://localhost:5173", "http://localhost:5174"] }));
+app.use(express.json({ limit: "2mb" }));
 
 app.get("/", (req, res) => {
   res.status(200).json({
